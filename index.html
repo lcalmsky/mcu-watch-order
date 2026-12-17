@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>MCU 시청 순서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="head">
+      <h1>MCU 시청 순서</h1>
+      <p class="sub">어벤져스: 둠스데이 전까지 이야기 흐름대로 따라 보는 순서예요</p>
+    </div>
+    <div class="prog" aria-live="polite">
+      <p class="left"><b id="left">0</b>편 남았어요 <span>둠스데이까지</span></p>
+      <div class="bar" role="progressbar" aria-label="본 작품 비율" aria-valuemin="0" id="bar"><i id="bar-fill"></i></div>
+      <p class="count"><span id="count">0</span> / <span id="total">0</span>편 봤어요</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="next">다음 볼 작품으로</button>
+      <a class="btn ghost" id="star" href="https://github.com/lcalmsky/mcu-watch-order" rel="noopener" aria-label="GitHub에서 별 주기">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.3.5-3.2 3 .9 4.3L8 11.3l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg>
+        <span>별 주기</span><span class="star-count" id="star-count" hidden></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="list"></main>
+
+<section class="wrap legacy">
+  <details>
+    <summary>옛 마블 TV 작품 <span id="legacy-count"></span></summary>
+    <p class="legacy-note">에이전트 오브 쉴드와 넷플릭스 드라마처럼 이야기 연결이 느슨한 작품이에요. 진행 막대에는 세지 않아요.</p>
+    <div class="grid" id="legacy"></div>
+  </details>
+</section>
+
+<footer class="wrap foot">
+  <p>포스터와 작품 정보는 <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>에서 가져왔어요. 이 페이지는 TMDB나 마블 스튜디오의 승인, 보증을 받지 않은 개인 페이지예요.</p>
+  <p>체크 기록은 이 브라우저에만 저장돼요.</p>
+  <p class="hits"><img src="https://hits.sh/lcalmsky.github.io/mcu-watch-order/visits.svg?style=flat-square&amp;label=views&amp;color=F2C14E&amp;labelColor=24262E" alt="방문자 수" height="20"></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

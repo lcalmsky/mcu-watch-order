@@ -81,8 +81,12 @@
     return out;
   }
 
+  var main = data.main.filter(function (x) { return !x.optional; });
+  var extra = data.main.filter(function (x) { return x.optional; });
+  main.forEach(function (x, i) { x.n = i + 1; });
+
   var list = document.getElementById("list");
-  sections(data.main).forEach(function (s) {
+  sections(main).forEach(function (s) {
     var sec = el("section", "phase");
     var ph = el("div", "ph");
     ph.appendChild(el("h2", null, "페이즈 " + s.phase));
@@ -95,12 +99,16 @@
     list.appendChild(sec);
   });
 
+  var extraGrid = document.getElementById("extra");
+  extra.forEach(function (it) { extraGrid.appendChild(card(it, false)); });
+  document.getElementById("extra-count").textContent = extra.length + "편";
+
   var legacy = document.getElementById("legacy");
   data.legacy.forEach(function (it) { legacy.appendChild(card(it, false)); });
   document.getElementById("legacy-count").textContent = data.legacy.length + "편";
 
-  var goalIndex = data.main.findIndex(function (x) { return x.id === data.goal; });
-  var counted = data.main.slice(0, goalIndex + 1);
+  var goalIndex = main.findIndex(function (x) { return x.id === data.goal; });
+  var counted = main.slice(0, goalIndex + 1);
 
   function update() {
     var done = counted.filter(function (x) { return seen[x.id]; }).length;
@@ -124,7 +132,7 @@
   }
 
   document.getElementById("next").addEventListener("click", function () {
-    var target = counted.find(function (x) { return !seen[x.id]; }) || data.main[goalIndex];
+    var target = counted.find(function (x) { return !seen[x.id]; }) || main[goalIndex];
     var node = document.getElementById("t-" + target.id);
     var top = node.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight - 24;
     window.scrollTo({ top: top });

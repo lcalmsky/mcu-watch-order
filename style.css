@@ -79,6 +79,7 @@ h1 { margin: 0; color: var(--ink); font-size: 30px; line-height: 40px; font-weig
 .card.upcoming .poster img { opacity: .5; }
 
 .legacy { margin-top: 80px; }
+.legacy + .legacy { margin-top: 32px; }
 .legacy details { border-top: 1px solid var(--line); padding-top: 24px; }
 .legacy summary { cursor: pointer; color: var(--ink); font-size: 20px; line-height: 29px; font-weight: 700; }
 .legacy summary span { color: var(--muted); font-size: 15px; font-weight: 400; margin-left: 4px; }
